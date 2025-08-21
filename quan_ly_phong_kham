@@ -1,1 +1,2839 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang quản lý - PHÒNG KHÁM PGs.TS.BS. VÕ TƯỜNG KHA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FFD700; /* Lemon yellow */
+            --secondary-color: #333; /* Dark contrast for toolbars */
+            --accent-color: #FFA500; /* Orange accent */
+            --text-color: #333;
+            --light-bg: #FFF9E6; /* Lemon light background */
+            --border-color: #E6C200;
+            --sidebar-width: 250px;
+            --header-footer-color: #ADD8E6; /* Light blue */
+            --menu-color: #FFB6C1; /* Pink */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg); /* Lemon light background */
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .header-top {
+            background-color: var(--header-footer-color);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .clinic-info h1 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .clinic-info p {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            margin: 2px 0;
+        }
+        
+        .contact-info {
+            text-align: right;
+        }
+        
+        .contact-info p {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            margin: 2px 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        
+        .contact-info i {
+            margin-right: 5px;
+            width: 16px;
+        }
+        
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--menu-color); /* Pink */
+            color: white;
+            position: fixed;
+            height: calc(100vh - 120px); /* Adjust for header and footer */
+            top: 120px; /* Adjust for header */
+            overflow-y: auto;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .menu-item {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(255,255,255,0.2);
+            border-left-color: var(--primary-color);
+        }
+        
+        .menu-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .submenu {
+            background-color: rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .submenu.show {
+            display: block;
+        }
+        
+        .submenu .menu-item {
+            padding-left: 50px;
+            font-size: 0.9rem;
+        }
+        
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s;
+            margin-top: 120px; /* Adjust for header */
+            margin-bottom: 60px; /* Adjust for footer */
+        }
+        
+        .header {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: var(--secondary-color);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .user-name {
+            margin-right: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .stat-icon.blue {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+        }
+        
+        .stat-icon.green {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+        
+        .stat-icon.orange {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: #f39c12;
+        }
+        
+        .stat-icon.red {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+        
+        .stat-icon.purple {
+            background-color: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+        
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .stat-info p {
+            color: #777;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table th {
+            background-color: var(--light-bg);
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(255, 215, 0, 0.05);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-edit {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-view {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background-color: #27ae60;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+        }
+        
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: var(--secondary-color);
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 140px; /* Adjust for header */
+            right: 20px;
+            padding: 15px 20px;
+            background-color: white;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 3000;
+            display: none;
+        }
+        
+        .notification.success {
+            border-left-color: #2ecc71;
+        }
+        
+        .notification.error {
+            border-left-color: #e74c3c;
+        }
+        
+        .notification.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .chart-container {
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .search-bar {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+        }
+        
+        .search-bar button {
+            padding: 10px 15px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .patient-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .patient-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .patient-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .medical-history {
+            margin-top: 20px;
+        }
+        
+        .tab-container {
+            margin-bottom: 20px;
+        }
+        
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .tab-item {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab-item.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .footer {
+            background-color: var(--header-footer-color);
+            color: var(--secondary-color);
+            padding: 20px 0;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .patient-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                text-align: center;
+                margin-top: 10px;
+            }
+            
+            .contact-info p {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-top">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="https://bcassetcdn.com/social/nad888fyu2/preview.png" alt="Logo" class="logo">
+                <div class="clinic-info">
+                    <h1>PHÒNG KHÁM PGs.TS.BS. VÕ TƯỜNG KHA</h1>
+                    <p><i class="fas fa-map-marker-alt"></i> 11A, ngõ 102 Khuất Duy Tiến, Thanh Xuân, Hà Nội</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> 0913504755</p>
+                <p><i class="fas fa-envelope"></i> votuongkhabvtt@gmail.com</p>
+                <p><i class="fas fa-globe"></i> votuongkha.net</p>
+            </div>
+        </div>
+    </div>
 
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>HỆ THỐNG QUẢN LÝ</h2>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Bảng điều khiển
+            </a>
+            <a href="#" class="menu-item" id="patientMenu">
+                <i class="fas fa-user-injured"></i> Quản lý bệnh nhân
+            </a>
+            <div class="submenu" id="patientSubmenu">
+                <a href="#" class="menu-item" data-section="patient-list">
+                    <i class="fas fa-list"></i> Danh sách bệnh nhân
+                </a>
+                <a href="#" class="menu-item" data-section="patient-add">
+                    <i class="fas fa-user-plus"></i> Thêm bệnh nhân mới
+                </a>
+                <a href="#" class="menu-item" data-section="patient-appointment">
+                    <i class="fas fa-calendar-check"></i> Lịch hẹn
+                </a>
+            </div>
+            <a href="#" class="menu-item" id="inventoryMenu">
+                <i class="fas fa-warehouse"></i> Quản lý kho hàng
+            </a>
+            <div class="submenu" id="inventorySubmenu">
+                <a href="#" class="menu-item" data-section="inventory-import">
+                    <i class="fas fa-sign-in-alt"></i> Nhập kho
+                </a>
+                <a href="#" class="menu-item" data-section="inventory-export">
+                    <i class="fas fa-sign-out-alt"></i> Xuất kho
+                </a>
+                <a href="#" class="menu-item" data-section="inventory-stock">
+                    <i class="fas fa-boxes"></i> Tồn kho
+                </a>
+            </div>
+            <a href="#" class="menu-item" id="priceMenu">
+                <i class="fas fa-tags"></i> Quản lý giá
+            </a>
+            <div class="submenu" id="priceSubmenu">
+                <a href="#" class="menu-item" data-section="price-input">
+                    <i class="fas fa-plus-circle"></i> Nhập giá
+                </a>
+                <a href="#" class="menu-item" data-section="price-adjust">
+                    <i class="fas fa-edit"></i> Điều chỉnh giá
+                </a>
+            </div>
+            <a href="#" class="menu-item" id="reportMenu">
+                <i class="fas fa-chart-bar"></i> Báo cáo
+            </a>
+            <div class="submenu" id="reportSubmenu">
+                <a href="#" class="menu-item" data-section="report-inventory">
+                    <i class="fas fa-warehouse"></i> Báo cáo kho hàng
+                </a>
+                <a href="#" class="menu-item" data-section="report-finance">
+                    <i class="fas fa-money-bill-wave"></i> Báo cáo thu chi
+                </a>
+                <a href="#" class="menu-item" data-section="report-patient">
+                    <i class="fas fa-user-injured"></i> Báo cáo bệnh nhân
+                </a>
+            </div>
+            <a href="#" class="menu-item" data-section="settings">
+                <i class="fas fa-cog"></i> Cài đặt
+            </a>
+            <a href="trangchu.html" class="menu-item">
+                <i class="fas fa-home"></i> Về trang chủ
+            </a>
+            <a href="#" class="menu-item" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </a>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="header">
+            <h1>Bảng điều khiển</h1>
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <div class="user-name">Admin</div>
+                <button class="btn btn-outline" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div class="content-section active" id="dashboard">
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>125</h3>
+                        <p>Tổng sản phẩm</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>342</h3>
+                        <p>Tổng bệnh nhân</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>42</h3>
+                        <p>Sản phẩm nhập trong tháng</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>38</h3>
+                        <p>Sản phẩm xuất trong tháng</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Sản phẩm sắp hết hàng</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section-header">
+                <h2 class="section-title">Hoạt động gần đây</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Mô tả</th>
+                            <th>Ngày</th>
+                            <th>Người thực hiện</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>Thêm bệnh nhân mới: Nguyễn Văn A</td>
+                            <td>15/10/2023</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td>Nhập 20 hộp thuốc giảm đau</td>
+                            <td>15/10/2023</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>#003</td>
+                            <td>Xuất 5 hộp Vitamin tổng hợp</td>
+                            <td>14/10/2023</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>#004</td>
+                            <td>Điều chỉnh giá tinh dầu bạc hà</td>
+                            <td>13/10/2023</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>#005</td>
+                            <td>Thêm lịch hẹn cho bệnh nhân Trần Thị B</td>
+                            <td>12/10/2023</td>
+                            <td>Admin</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Patient List Section -->
+        <div class="content-section" id="patient-list">
+            <div class="section-header">
+                <h2 class="section-title">Danh sách bệnh nhân</h2>
+                <button class="btn" id="addPatientFromListBtn">
+                    <i class="fas fa-plus"></i> Thêm bệnh nhân
+                </button>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm theo tên, mã bệnh nhân hoặc số điện thoại..." id="patientSearch">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã BN</th>
+                            <th>Họ tên</th>
+                            <th>Ngày sinh</th>
+                            <th>Giới tính</th>
+                            <th>Số điện thoại</th>
+                            <th>Địa chỉ</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody">
+                        <tr>
+                            <td>BN001</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>15/05/1985</td>
+                            <td>Nam</td>
+                            <td>0912345678</td>
+                            <td>Hà Nội</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-view patient-view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-edit patient-edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete patient-delete-btn"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>BN002</td>
+                            <td>Trần Thị B</td>
+                            <td>22/08/1990</td>
+                            <td>Nữ</td>
+                            <td>0987654321</td>
+                            <td>TP. Hồ Chí Minh</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-view patient-view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-edit patient-edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete patient-delete-btn"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>BN003</td>
+                            <td>Lê Văn C</td>
+                            <td>10/12/1978</td>
+                            <td>Nam</td>
+                            <td>0911223344</td>
+                            <td>Đà Nẵng</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-view patient-view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-edit patient-edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete patient-delete-btn"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Patient Add Section -->
+        <div class="content-section" id="patient-add">
+            <div class="section-header">
+                <h2 class="section-title">Thêm bệnh nhân mới</h2>
+            </div>
+            <div class="patient-info">
+                <div>
+                    <div class="patient-photo">
+                        <i class="fas fa-user fa-3x" style="color: #ccc;"></i>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%;">
+                        <i class="fas fa-camera"></i> Tải ảnh lên
+                    </button>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label for="patientCode">Mã bệnh nhân</label>
+                        <input type="text" class="form-control" id="patientCode" placeholder="Tự động tạo" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientName">Họ và tên *</label>
+                        <input type="text" class="form-control" id="patientName" placeholder="Nhập họ và tên bệnh nhân">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientBirthdate">Ngày sinh *</label>
+                        <input type="date" class="form-control" id="patientBirthdate">
+                    </div>
+                    <div class="form-group">
+                        <label>Giới tính *</label>
+                        <div style="display: flex; gap: 20px;">
+                            <label style="display: flex; align-items: center;">
+                                <input type="radio" name="gender" value="male" style="margin-right: 5px;"> Nam
+                            </label>
+                            <label style="display: flex; align-items: center;">
+                                <input type="radio" name="gender" value="female" style="margin-right: 5px;"> Nữ
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="patientPhone">Số điện thoại *</label>
+                <input type="tel" class="form-control" id="patientPhone" placeholder="Nhập số điện thoại">
+            </div>
+            <div class="form-group">
+                <label for="patientEmail">Email</label>
+                <input type="email" class="form-control" id="patientEmail" placeholder="Nhập email">
+            </div>
+            <div class="form-group">
+                <label for="patientAddress">Địa chỉ *</label>
+                <input type="text" class="form-control" id="patientAddress" placeholder="Nhập địa chỉ">
+            </div>
+            <div class="form-group">
+                <label for="patientNote">Ghi chú</label>
+                <textarea class="form-control" id="patientNote" rows="3" placeholder="Nhập ghi chú về bệnh nhân"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="patientMedicalHistory">Tiền sử bệnh</label>
+                <textarea class="form-control" id="patientMedicalHistory" rows="3" placeholder="Nhập tiền sử bệnh của bệnh nhân"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="patientAllergies">Dị ứng</label>
+                <textarea class="form-control" id="patientAllergies" rows="2" placeholder="Nhập các loại dị ứng của bệnh nhân"></textarea>
+            </div>
+            <button class="btn" id="savePatientBtn">
+                <i class="fas fa-save"></i> Lưu thông tin bệnh nhân
+            </button>
+        </div>
+        
+        <!-- Patient Appointment Section -->
+        <div class="content-section" id="patient-appointment">
+            <div class="section-header">
+                <h2 class="section-title">Quản lý lịch hẹn</h2>
+                <button class="btn" id="addAppointmentBtn">
+                    <i class="fas fa-plus"></i> Thêm lịch hẹn
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã lịch hẹn</th>
+                            <th>Bệnh nhân</th>
+                            <th>Ngày hẹn</th>
+                            <th>Giờ hẹn</th>
+                            <th>Lý do hẹn</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>LH001</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>20/10/2023</td>
+                            <td>09:00</td>
+                            <td>Tái khám</td>
+                            <td>Đã xác nhận</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LH002</td>
+                            <td>Trần Thị B</td>
+                            <td>21/10/2023</td>
+                            <td>14:30</td>
+                            <td>Khám mới</td>
+                            <td>Chờ xác nhận</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>LH003</td>
+                            <td>Lê Văn C</td>
+                            <td>22/10/2023</td>
+                            <td>10:15</td>
+                            <td>Tái khám</td>
+                            <td>Đã xác nhận</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Inventory Import Section -->
+        <div class="content-section" id="inventory-import">
+            <div class="section-header">
+                <h2 class="section-title">Nhập kho</h2>
+                <button class="btn" id="addImportBtn">
+                    <i class="fas fa-plus"></i> Thêm phiếu nhập
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã phiếu</th>
+                            <th>Ngày nhập</th>
+                            <th>Nhà cung cấp</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PN001</td>
+                            <td>15/10/2023</td>
+                            <td>Công ty Dược A</td>
+                            <td>5.000.000 VNĐ</td>
+                            <td>Hoàn thành</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PN002</td>
+                            <td>10/10/2023</td>
+                            <td>Công ty Dược B</td>
+                            <td>3.500.000 VNĐ</td>
+                            <td>Hoàn thành</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Inventory Export Section -->
+        <div class="content-section" id="inventory-export">
+            <div class="section-header">
+                <h2 class="section-title">Xuất kho</h2>
+                <button class="btn" id="addExportBtn">
+                    <i class="fas fa-plus"></i> Thêm phiếu xuất
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã phiếu</th>
+                            <th>Ngày xuất</th>
+                            <th>Khách hàng</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PX001</td>
+                            <td>14/10/2023</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>1.200.000 VNĐ</td>
+                            <td>Hoàn thành</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PX002</td>
+                            <td>12/10/2023</td>
+                            <td>Trần Thị B</td>
+                            <td>850.000 VNĐ</td>
+                            <td>Hoàn thành</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Inventory Stock Section -->
+        <div class="content-section" id="inventory-stock">
+            <div class="section-header">
+                <h2 class="section-title">Tồn kho</h2>
+                <button class="btn" id="exportStockBtn">
+                    <i class="fas fa-file-export"></i> Xuất báo cáo
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Đơn vị</th>
+                            <th>Số lượng</th>
+                            <th>Giá nhập</th>
+                            <th>Giá bán</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SP001</td>
+                            <td>Thuốc giảm đau</td>
+                            <td>Hộp</td>
+                            <td>45</td>
+                            <td>100.000 VNĐ</td>
+                            <td>150.000 VNĐ</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SP002</td>
+                            <td>Vitamin tổng hợp</td>
+                            <td>Lọ</td>
+                            <td>32</td>
+                            <td>150.000 VNĐ</td>
+                            <td>220.000 VNĐ</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SP003</td>
+                            <td>Tắm cho trẻ em</td>
+                            <td>Chai</td>
+                            <td>28</td>
+                            <td>60.000 VNĐ</td>
+                            <td>85.000 VNĐ</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SP004</td>
+                            <td>Tinh dầu bạc hà</td>
+                            <td>Chai</td>
+                            <td>20</td>
+                            <td>80.000 VNĐ</td>
+                            <td>120.000 VNĐ</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Price Input Section -->
+        <div class="content-section" id="price-input">
+            <div class="section-header">
+                <h2 class="section-title">Nhập giá</h2>
+                <button class="btn" id="addPriceBtn">
+                    <i class="fas fa-plus"></i> Thêm giá mới
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá nhập</th>
+                            <th>Giá bán</th>
+                            <th>Ngày áp dụng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SP001</td>
+                            <td>Thuốc giảm đau</td>
+                            <td>100.000 VNĐ</td>
+                            <td>150.000 VNĐ</td>
+                            <td>01/10/2023</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SP002</td>
+                            <td>Vitamin tổng hợp</td>
+                            <td>150.000 VNĐ</td>
+                            <td>220.000 VNĐ</td>
+                            <td>01/10/2023</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Price Adjust Section -->
+        <div class="content-section" id="price-adjust">
+            <div class="section-header">
+                <h2 class="section-title">Điều chỉnh giá</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá cũ</th>
+                            <th>Giá mới</th>
+                            <th>Ngày điều chỉnh</th>
+                            <th>Lý do</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SP004</td>
+                            <td>Tinh dầu bạc hà</td>
+                            <td>100.000 VNĐ</td>
+                            <td>120.000 VNĐ</td>
+                            <td>13/10/2023</td>
+                            <td>Tăng giá nhập</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Report Inventory Section -->
+        <div class="content-section" id="report-inventory">
+            <div class="section-header">
+                <h2 class="section-title">Báo cáo kho hàng</h2>
+                <button class="btn" id="generateInventoryReportBtn">
+                    <i class="fas fa-file-alt"></i> Tạo báo cáo
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label for="reportPeriod">Chọn kỳ báo cáo</label>
+                <select class="form-control" id="reportPeriod">
+                    <option value="week">Tuần này</option>
+                    <option value="month">Tháng này</option>
+                    <option value="quarter">Quý này</option>
+                    <option value="year">Năm nay</option>
+                    <option value="custom">Tùy chọn</option>
+                </select>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="inventoryChart"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Tồn đầu kỳ</th>
+                            <th>Nhập trong kỳ</th>
+                            <th>Xuất trong kỳ</th>
+                            <th>Tồn cuối kỳ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SP001</td>
+                            <td>Thuốc giảm đau</td>
+                            <td>30</td>
+                            <td>20</td>
+                            <td>5</td>
+                            <td>45</td>
+                        </tr>
+                        <tr>
+                            <td>SP002</td>
+                            <td>Vitamin tổng hợp</td>
+                            <td>25</td>
+                            <td>15</td>
+                            <td>8</td>
+                            <td>32</td>
+                        </tr>
+                        <tr>
+                            <td>SP003</td>
+                            <td>Tắm cho trẻ em</td>
+                            <td>20</td>
+                            <td>10</td>
+                            <td>2</td>
+                            <td>28</td>
+                        </tr>
+                        <tr>
+                            <td>SP004</td>
+                            <td>Tinh dầu bạc hà</td>
+                            <td>15</td>
+                            <td>10</td>
+                            <td>5</td>
+                            <td>20</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Report Finance Section -->
+        <div class="content-section" id="report-finance">
+            <div class="section-header">
+                <h2 class="section-title">Báo cáo thu chi</h2>
+                <button class="btn" id="generateFinanceReportBtn">
+                    <i class="fas fa-file-alt"></i> Tạo báo cáo
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label for="financeReportPeriod">Chọn kỳ báo cáo</label>
+                <select class="form-control" id="financeReportPeriod">
+                    <option value="week">Tuần này</option>
+                    <option value="month">Tháng này</option>
+                    <option value="quarter">Quý này</option>
+                    <option value="year">Năm nay</option>
+                    <option value="custom">Tùy chọn</option>
+                </select>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="financeChart"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ngày</th>
+                            <th>Mã phiếu</th>
+                            <th>Loại</th>
+                            <th>Mô tả</th>
+                            <th>Số tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15/10/2023</td>
+                            <td>PN001</td>
+                            <td>Chi</td>
+                            <td>Nhập thuốc từ Công ty Dược A</td>
+                            <td>5.000.000 VNĐ</td>
+                        </tr>
+                        <tr>
+                            <td>14/10/2023</td>
+                            <td>PX001</td>
+                            <td>Thu</td>
+                            <td>Bán thuốc cho Nguyễn Văn A</td>
+                            <td>1.200.000 VNĐ</td>
+                        </tr>
+                        <tr>
+                            <td>10/10/2023</td>
+                            <td>PN002</td>
+                            <td>Chi</td>
+                            <td>Nhập thuốc từ Công ty Dược B</td>
+                            <td>3.500.000 VNĐ</td>
+                        </tr>
+                        <tr>
+                            <td>12/10/2023</td>
+                            <td>PX002</td>
+                            <td>Thu</td>
+                            <td>Bán thuốc cho Trần Thị B</td>
+                            <td>850.000 VNĐ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="dashboard-stats" style="margin-top: 30px;">
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>2.050.000 VNĐ</h3>
+                        <p>Tổng thu</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>8.500.000 VNĐ</h3>
+                        <p>Tổng chi</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>-6.450.000 VNĐ</h3>
+                        <p>Chênh lệch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Report Patient Section -->
+        <div class="content-section" id="report-patient">
+            <div class="section-header">
+                <h2 class="section-title">Báo cáo bệnh nhân</h2>
+                <button class="btn" id="generatePatientReportBtn">
+                    <i class="fas fa-file-alt"></i> Tạo báo cáo
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label for="patientReportPeriod">Chọn kỳ báo cáo</label>
+                <select class="form-control" id="patientReportPeriod">
+                    <option value="week">Tuần này</option>
+                    <option value="month">Tháng này</option>
+                    <option value="quarter">Quý này</option>
+                    <option value="year">Năm nay</option>
+                    <option value="custom">Tùy chọn</option>
+                </select>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="patientChart"></canvas>
+            </div>
+            
+            <div class="tab-container">
+                <div class="tab-nav">
+                    <div class="tab-item active" data-tab="new-patients">Bệnh nhân mới</div>
+                    <div class="tab-item" data-tab="return-patients">Bệnh nhân tái khám</div>
+                    <div class="tab-item" data-tab="patient-demographics">Thống kê nhân khẩu học</div>
+                </div>
+                
+                <div class="tab-content active" id="new-patients">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Thời gian</th>
+                                    <th>Số lượng bệnh nhân mới</th>
+                                    <th>Tỷ lệ so với kỳ trước</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>01/10/2023 - 07/10/2023</td>
+                                    <td>15</td>
+                                    <td>+10%</td>
+                                </tr>
+                                <tr>
+                                    <td>08/10/2023 - 14/10/2023</td>
+                                    <td>18</td>
+                                    <td>+20%</td>
+                                </tr>
+                                <tr>
+                                    <td>15/10/2023 - 21/10/2023</td>
+                                    <td>22</td>
+                                    <td>+22%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="return-patients">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Thời gian</th>
+                                    <th>Số lượng tái khám</th>
+                                    <th>Tỷ lệ so với kỳ trước</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>01/10/2023 - 07/10/2023</td>
+                                    <td>32</td>
+                                    <td>+5%</td>
+                                </tr>
+                                <tr>
+                                    <td>08/10/2023 - 14/10/2023</td>
+                                    <td>35</td>
+                                    <td>+9%</td>
+                                </tr>
+                                <tr>
+                                    <td>15/10/2023 - 21/10/2023</td>
+                                    <td>40</td>
+                                    <td>+14%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="patient-demographics">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-male"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>45%</h3>
+                                <p>Nam</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-female"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>55%</h3>
+                                <p>Nữ</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>25%</h3>
+                                <p>Trẻ em (0-18)</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>65%</h3>
+                                <p>Người lớn (19-60)</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon red">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>10%</h3>
+                                <p>Người cao tuổi (>60)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Section -->
+        <div class="content-section" id="settings">
+            <div class="section-header">
+                <h2 class="section-title">Cài đặt hệ thống</h2>
+            </div>
+            
+            <div class="form-group">
+                <label for="clinicName">Tên phòng khám</label>
+                <input type="text" class="form-control" id="clinicName" value="PHÒNG KHÁM CHỮA BỆNH BÁC SỸ VÕ TƯỜNG KHA">
+            </div>
+            
+            <div class="form-group">
+                <label for="clinicAddress">Địa chỉ</label>
+                <input type="text" class="form-control" id="clinicAddress" value="11A, ngõ 102 Khuất Duy Tiến, Thanh Xuân, Hà Nội">
+            </div>
+            
+            <div class="form-group">
+                <label for="clinicPhone">Điện thoại</label>
+                <input type="text" class="form-control" id="clinicPhone" value="0913504755">
+            </div>
+            
+            <div class="form-group">
+                <label for="clinicEmail">Email</label>
+                <input type="text" class="form-control" id="clinicEmail" value="votuongkhabvtt@gmail.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="clinicWebsite">Website</label>
+                <input type="text" class="form-control" id="clinicWebsite" value="votuongkha.net">
+            </div>
+            
+            <div class="form-group">
+                <label for="lowStockThreshold">Ngưỡng cảnh báo tồn kho thấp</label>
+                <input type="number" class="form-control" id="lowStockThreshold" value="10">
+            </div>
+            
+            <button class="btn" id="saveSettingsBtn">
+                <i class="fas fa-save"></i> Lưu cài đặt
+            </button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-container">
+            <p><strong>PHÒNG KHÁM PGs.TS.BS. VÕ TƯỜNG KHA</strong></p>
+            <p>Địa chỉ: 11A, ngõ 102 Khuất Duy Tiến, Thanh Xuân, Hà Nội</p>
+            <p>Điện thoại: 0913504755 | Email: votuongkhabvtt@gmail.com | Website: votuongkha.net</p>
+            <p>&copy; 2023 Bản quyền thuộc về Phòng khám PGs.TS.BS. Võ Tường Kha</p>
+        </div>
+    </div>
+    
+    <!-- Modal for adding import -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm phiếu nhập kho</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="importDate">Ngày nhập</label>
+                    <input type="date" class="form-control" id="importDate">
+                </div>
+                <div class="form-group">
+                    <label for="supplier">Nhà cung cấp</label>
+                    <input type="text" class="form-control" id="supplier" placeholder="Nhập tên nhà cung cấp">
+                </div>
+                <div class="form-group">
+                    <label for="importNote">Ghi chú</label>
+                    <textarea class="form-control" id="importNote" rows="3" placeholder="Nhập ghi chú"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Sản phẩm</label>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Số lượng</th>
+                                <th>Đơn giá</th>
+                                <th>Thành tiền</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="importProducts">
+                            <tr>
+                                <td>
+                                    <select class="form-control">
+                                        <option>Thuốc giảm đau</option>
+                                        <option>Vitamin tổng hợp</option>
+                                        <option>Tắm cho trẻ em</option>
+                                        <option>Tinh dầu bạc hà</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" class="form-control" value="1"></td>
+                                <td><input type="number" class="form-control" value="100000"></td>
+                                <td>100.000 VNĐ</td>
+                                <td><button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-outline" id="addImportProductBtn" style="margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Thêm sản phẩm
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelImportBtn">Hủy</button>
+                <button class="btn" id="saveImportBtn">Lưu phiếu nhập</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for adding export -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm phiếu xuất kho</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="exportDate">Ngày xuất</label>
+                    <input type="date" class="form-control" id="exportDate">
+                </div>
+                <div class="form-group">
+                    <label for="customer">Khách hàng</label>
+                    <input type="text" class="form-control" id="customer" placeholder="Nhập tên khách hàng">
+                </div>
+                <div class="form-group">
+                    <label for="exportNote">Ghi chú</label>
+                    <textarea class="form-control" id="exportNote" rows="3" placeholder="Nhập ghi chú"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Sản phẩm</label>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Số lượng</th>
+                                <th>Đơn giá</th>
+                                <th>Thành tiền</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="exportProducts">
+                            <tr>
+                                <td>
+                                    <select class="form-control">
+                                        <option>Thuốc giảm đau</option>
+                                        <option>Vitamin tổng hợp</option>
+                                        <option>Tắm cho trẻ em</option>
+                                        <option>Tinh dầu bạc hà</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" class="form-control" value="1"></td>
+                                <td><input type="number" class="form-control" value="150000"></td>
+                                <td>150.000 VNĐ</td>
+                                <td><button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-outline" id="addExportProductBtn" style="margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Thêm sản phẩm
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelExportBtn">Hủy</button>
+                <button class="btn" id="saveExportBtn">Lưu phiếu xuất</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for adding appointment -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm lịch hẹn</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="appointmentPatient">Bệnh nhân</label>
+                    <select class="form-control" id="appointmentPatient">
+                        <option>Nguyễn Văn A (BN001)</option>
+                        <option>Trần Thị B (BN002)</option>
+                        <option>Lê Văn C (BN003)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Ngày hẹn</label>
+                    <input type="date" class="form-control" id="appointmentDate">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime">Giờ hẹn</label>
+                    <input type="time" class="form-control" id="appointmentTime">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentReason">Lý do hẹn</label>
+                    <select class="form-control" id="appointmentReason">
+                        <option>Khám mới</option>
+                        <option>Tái khám</option>
+                        <option>Tư vấn</option>
+                        <option>Khác</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentNote">Ghi chú</label>
+                    <textarea class="form-control" id="appointmentNote" rows="3" placeholder="Nhập ghi chú"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelAppointmentBtn">Hủy</button>
+                <button class="btn" id="saveAppointmentBtn">Lưu lịch hẹn</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for viewing patient details -->
+    <div class="modal" id="patientDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Chi tiết bệnh nhân</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="patient-info">
+                    <div>
+                        <div class="patient-photo">
+                            <i class="fas fa-user fa-3x" style="color: #ccc;"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label>Mã bệnh nhân</label>
+                            <input type="text" class="form-control" id="detailPatientCode" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Họ và tên</label>
+                            <input type="text" class="form-control" id="detailPatientName" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngày sinh</label>
+                            <input type="text" class="form-control" id="detailPatientBirthdate" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Giới tính</label>
+                            <input type="text" class="form-control" id="detailPatientGender" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" class="form-control" id="detailPatientPhone" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" class="form-control" id="detailPatientEmail" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ</label>
+                    <input type="text" class="form-control" id="detailPatientAddress" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú</label>
+                    <textarea class="form-control" id="detailPatientNote" rows="2" readonly></textarea>
+                </div>
+                <div class="medical-history">
+                    <h4 style="margin-bottom: 10px;">Lịch sử khám chữa bệnh</h4>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Bác sĩ</th>
+                                    <th>Chẩn đoán</th>
+                                    <th>Đơn thuốc</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>15/10/2023</td>
+                                    <td>BS. Võ Tường Kha</td>
+                                    <td>Cảm cúm</td>
+                                    <td>Thuốc giảm đau, Vitamin C</td>
+                                </tr>
+                                <tr>
+                                    <td>05/09/2023</td>
+                                    <td>BS. Võ Tường Kha</td>
+                                    <td>Viêm họng</td>
+                                    <td>Kháng sinh, Thuốc giảm đau</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="editPatientFromDetailBtn">
+                    <i class="fas fa-edit"></i> Chỉnh sửa
+                </button>
+                <button class="btn btn-outline" id="closePatientDetailBtn">Đóng</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar toggle
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+            });
+            
+            // Menu navigation
+            const menuItems = document.querySelectorAll('.menu-item[data-section]');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all menu items and content sections
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked menu item
+                    this.classList.add('active');
+                    
+                    // Show corresponding content section
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                    
+                    // Update header title
+                    const sectionTitle = document.querySelector('#' + sectionId + ' .section-title');
+                    if (sectionTitle) {
+                        document.querySelector('.header h1').textContent = sectionTitle.textContent;
+                    }
+                });
+            });
+            
+            // Submenu toggle
+            const patientMenu = document.getElementById('patientMenu');
+            const patientSubmenu = document.getElementById('patientSubmenu');
+            const inventoryMenu = document.getElementById('inventoryMenu');
+            const inventorySubmenu = document.getElementById('inventorySubmenu');
+            const priceMenu = document.getElementById('priceMenu');
+            const priceSubmenu = document.getElementById('priceSubmenu');
+            const reportMenu = document.getElementById('reportMenu');
+            const reportSubmenu = document.getElementById('reportSubmenu');
+            
+            patientMenu.addEventListener('click', function(e) {
+                e.preventDefault();
+                patientSubmenu.classList.toggle('show');
+            });
+            
+            inventoryMenu.addEventListener('click', function(e) {
+                e.preventDefault();
+                inventorySubmenu.classList.toggle('show');
+            });
+            
+            priceMenu.addEventListener('click', function(e) {
+                e.preventDefault();
+                priceSubmenu.classList.toggle('show');
+            });
+            
+            reportMenu.addEventListener('click', function(e) {
+                e.preventDefault();
+                reportSubmenu.classList.toggle('show');
+            });
+            
+            // Modal handling
+            const modals = document.querySelectorAll('.modal');
+            const modalCloseButtons = document.querySelectorAll('.modal-close');
+            
+            modalCloseButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.modal').classList.remove('show');
+                });
+            });
+            
+            // Patient management
+            const addPatientFromListBtn = document.getElementById('addPatientFromListBtn');
+            const savePatientBtn = document.getElementById('savePatientBtn');
+            const patientSearch = document.getElementById('patientSearch');
+            const patientTableBody = document.getElementById('patientTableBody');
+            
+            // Generate patient code
+            function generatePatientCode() {
+                const patients = patientTableBody.querySelectorAll('tr');
+                const count = patients.length + 1;
+                return 'BN' + count.toString().padStart(3, '0');
+            }
+            
+            // Set patient code when page loads
+            document.getElementById('patientCode').value = generatePatientCode();
+            
+            // Add patient from list button
+            addPatientFromListBtn.addEventListener('click', function() {
+                // Navigate to patient add section
+                menuItems.forEach(i => i.classList.remove('active'));
+                contentSections.forEach(s => s.classList.remove('active'));
+                
+                document.querySelector('[data-section="patient-add"]').classList.add('active');
+                document.getElementById('patient-add').classList.add('active');
+                document.querySelector('.header h1').textContent = 'Thêm bệnh nhân mới';
+                
+                // Generate new patient code
+                document.getElementById('patientCode').value = generatePatientCode();
+                
+                // Reset form
+                document.getElementById('patientName').value = '';
+                document.getElementById('patientBirthdate').value = '';
+                document.querySelectorAll('input[name="gender"]').forEach(radio => radio.checked = false);
+                document.getElementById('patientPhone').value = '';
+                document.getElementById('patientEmail').value = '';
+                document.getElementById('patientAddress').value = '';
+                document.getElementById('patientNote').value = '';
+                document.getElementById('patientMedicalHistory').value = '';
+                document.getElementById('patientAllergies').value = '';
+            });
+            
+            // Save patient
+            savePatientBtn.addEventListener('click', function() {
+                // Get form values
+                const patientCode = document.getElementById('patientCode').value;
+                const patientName = document.getElementById('patientName').value;
+                const patientBirthdate = document.getElementById('patientBirthdate').value;
+                const patientGender = document.querySelector('input[name="gender"]:checked')?.value || '';
+                const patientPhone = document.getElementById('patientPhone').value;
+                const patientEmail = document.getElementById('patientEmail').value;
+                const patientAddress = document.getElementById('patientAddress').value;
+                
+                // Validate required fields
+                if (!patientName || !patientBirthdate || !patientGender || !patientPhone || !patientAddress) {
+                    showNotification('Vui lòng điền đầy đủ thông tin bắt buộc!', 'error');
+                    return;
+                }
+                
+                // Format birthdate
+                const birthdate = new Date(patientBirthdate);
+                const formattedBirthdate = `${birthdate.getDate().toString().padStart(2, '0')}/${(birthdate.getMonth() + 1).toString().padStart(2, '0')}/${birthdate.getFullYear()}`;
+                
+                // Format gender
+                const genderText = patientGender === 'male' ? 'Nam' : 'Nữ';
+                
+                // Create new row in patient table
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${patientCode}</td>
+                    <td>${patientName}</td>
+                    <td>${formattedBirthdate}</td>
+                    <td>${genderText}</td>
+                    <td>${patientPhone}</td>
+                    <td>${patientAddress}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-view patient-view-btn"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-sm btn-edit patient-edit-btn"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-delete patient-delete-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                
+                patientTableBody.appendChild(newRow);
+                
+                // Add event listeners to new buttons
+                const viewBtn = newRow.querySelector('.patient-view-btn');
+                const editBtn = newRow.querySelector('.patient-edit-btn');
+                const deleteBtn = newRow.querySelector('.patient-delete-btn');
+                
+                viewBtn.addEventListener('click', function() {
+                    viewPatientDetails(newRow);
+                });
+                
+                editBtn.addEventListener('click', function() {
+                    editPatient(newRow);
+                });
+                
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('Bạn có chắc chắn muốn xóa bệnh nhân này?')) {
+                        newRow.remove();
+                        showNotification('Xóa bệnh nhân thành công!', 'success');
+                    }
+                });
+                
+                // Show success notification
+                showNotification('Thêm bệnh nhân thành công!', 'success');
+                
+                // Navigate to patient list
+                menuItems.forEach(i => i.classList.remove('active'));
+                contentSections.forEach(s => s.classList.remove('active'));
+                
+                document.querySelector('[data-section="patient-list"]').classList.add('active');
+                document.getElementById('patient-list').classList.add('active');
+                document.querySelector('.header h1').textContent = 'Danh sách bệnh nhân';
+            });
+            
+            // Patient search
+            patientSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = patientTableBody.querySelectorAll('tr');
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+            });
+            
+            // View patient details
+            function viewPatientDetails(row) {
+                const cells = row.querySelectorAll('td');
+                
+                document.getElementById('detailPatientCode').value = cells[0].textContent;
+                document.getElementById('detailPatientName').value = cells[1].textContent;
+                document.getElementById('detailPatientBirthdate').value = cells[2].textContent;
+                document.getElementById('detailPatientGender').value = cells[3].textContent;
+                document.getElementById('detailPatientPhone').value = cells[4].textContent;
+                document.getElementById('detailPatientAddress').value = cells[5].textContent;
+                
+                // Set email and note to empty for demo
+                document.getElementById('detailPatientEmail').value = '';
+                document.getElementById('detailPatientNote').value = '';
+                
+                document.getElementById('patientDetailModal').classList.add('show');
+            }
+            
+            // Edit patient
+            function editPatient(row) {
+                const cells = row.querySelectorAll('td');
+                
+                // Navigate to patient add section
+                menuItems.forEach(i => i.classList.remove('active'));
+                contentSections.forEach(s => s.classList.remove('active'));
+                
+                document.querySelector('[data-section="patient-add"]').classList.add('active');
+                document.getElementById('patient-add').classList.add('active');
+                document.querySelector('.header h1').textContent = 'Chỉnh sửa bệnh nhân';
+                
+                // Parse birthdate
+                const birthdateParts = cells[2].textContent.split('/');
+                const formattedBirthdate = `${birthdateParts[2]}-${birthdateParts[1]}-${birthdateParts[0]}`;
+                
+                // Fill form with patient data
+                document.getElementById('patientCode').value = cells[0].textContent;
+                document.getElementById('patientName').value = cells[1].textContent;
+                document.getElementById('patientBirthdate').value = formattedBirthdate;
+                
+                // Set gender
+                const genderValue = cells[3].textContent === 'Nam' ? 'male' : 'female';
+                document.querySelector(`input[name="gender"][value="${genderValue}"]`).checked = true;
+                
+                document.getElementById('patientPhone').value = cells[4].textContent;
+                document.getElementById('patientAddress').value = cells[5].textContent;
+                
+                // Set other fields to empty for demo
+                document.getElementById('patientEmail').value = '';
+                document.getElementById('patientNote').value = '';
+                document.getElementById('patientMedicalHistory').value = '';
+                document.getElementById('patientAllergies').value = '';
+                
+                // Store reference to the row being edited
+                window.currentEditingRow = row;
+            }
+            
+            // Add event listeners to existing patient action buttons
+            document.querySelectorAll('.patient-view-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    viewPatientDetails(this.closest('tr'));
+                });
+            });
+            
+            document.querySelectorAll('.patient-edit-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    editPatient(this.closest('tr'));
+                });
+            });
+            
+            document.querySelectorAll('.patient-delete-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (confirm('Bạn có chắc chắn muốn xóa bệnh nhân này?')) {
+                        this.closest('tr').remove();
+                        showNotification('Xóa bệnh nhân thành công!', 'success');
+                    }
+                });
+            });
+            
+            // Patient detail modal buttons
+            document.getElementById('editPatientFromDetailBtn').addEventListener('click', function() {
+                document.getElementById('patientDetailModal').classList.remove('show');
+                
+                // Get the patient code from the modal
+                const patientCode = document.getElementById('detailPatientCode').value;
+                
+                // Find the row with this patient code
+                const rows = patientTableBody.querySelectorAll('tr');
+                let targetRow = null;
+                
+                rows.forEach(row => {
+                    if (row.cells[0].textContent === patientCode) {
+                        targetRow = row;
+                    }
+                });
+                
+                if (targetRow) {
+                    editPatient(targetRow);
+                }
+            });
+            
+            document.getElementById('closePatientDetailBtn').addEventListener('click', function() {
+                document.getElementById('patientDetailModal').classList.remove('show');
+            });
+            
+            // Appointment management
+            const addAppointmentBtn = document.getElementById('addAppointmentBtn');
+            const appointmentModal = document.getElementById('appointmentModal');
+            const cancelAppointmentBtn = document.getElementById('cancelAppointmentBtn');
+            const saveAppointmentBtn = document.getElementById('saveAppointmentBtn');
+            
+            addAppointmentBtn.addEventListener('click', function() {
+                appointmentModal.classList.add('show');
+            });
+            
+            cancelAppointmentBtn.addEventListener('click', function() {
+                appointmentModal.classList.remove('show');
+            });
+            
+            saveAppointmentBtn.addEventListener('click', function() {
+                // Get form values
+                const appointmentPatient = document.getElementById('appointmentPatient').value;
+                const appointmentDate = document.getElementById('appointmentDate').value;
+                const appointmentTime = document.getElementById('appointmentTime').value;
+                const appointmentReason = document.getElementById('appointmentReason').value;
+                
+                // Validate required fields
+                if (!appointmentPatient || !appointmentDate || !appointmentTime || !appointmentReason) {
+                    showNotification('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+                
+                // Format date
+                const date = new Date(appointmentDate);
+                const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+                
+                // Generate appointment code
+                const appointmentTable = document.querySelector('#patient-appointment .data-table tbody');
+                const appointmentCount = appointmentTable.querySelectorAll('tr').length + 1;
+                const appointmentCode = 'LH' + appointmentCount.toString().padStart(3, '0');
+                
+                // Create new row in appointment table
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${appointmentCode}</td>
+                    <td>${appointmentPatient.split(' (')[0]}</td>
+                    <td>${formattedDate}</td>
+                    <td>${appointmentTime}</td>
+                    <td>${appointmentReason}</td>
+                    <td>Chờ xác nhận</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                
+                appointmentTable.appendChild(newRow);
+                
+                // Add event listeners to new buttons
+                const editBtn = newRow.querySelector('.btn-edit');
+                const deleteBtn = newRow.querySelector('.btn-delete');
+                
+                editBtn.addEventListener('click', function() {
+                    // Edit appointment logic here
+                    showNotification('Chức năng chỉnh sửa lịch hẹn đang được phát triển!', 'success');
+                });
+                
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('Bạn có chắc chắn muốn xóa lịch hẹn này?')) {
+                        newRow.remove();
+                        showNotification('Xóa lịch hẹn thành công!', 'success');
+                    }
+                });
+                
+                // Show success notification
+                showNotification('Thêm lịch hẹn thành công!', 'success');
+                appointmentModal.classList.remove('show');
+            });
+            
+            // Add import modal
+            const addImportBtn = document.getElementById('addImportBtn');
+            const importModal = document.getElementById('importModal');
+            const cancelImportBtn = document.getElementById('cancelImportBtn');
+            const saveImportBtn = document.getElementById('saveImportBtn');
+            const addImportProductBtn = document.getElementById('addImportProductBtn');
+            
+            addImportBtn.addEventListener('click', function() {
+                importModal.classList.add('show');
+            });
+            
+            cancelImportBtn.addEventListener('click', function() {
+                importModal.classList.remove('show');
+            });
+            
+            saveImportBtn.addEventListener('click', function() {
+                // Get form values
+                const importDate = document.getElementById('importDate').value;
+                const supplier = document.getElementById('supplier').value;
+                
+                // Validate required fields
+                if (!importDate || !supplier) {
+                    showNotification('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+                
+                // Format date
+                const date = new Date(importDate);
+                const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+                
+                // Generate import code
+                const importTable = document.querySelector('#inventory-import .data-table tbody');
+                const importCount = importTable.querySelectorAll('tr').length + 1;
+                const importCode = 'PN' + importCount.toString().padStart(3, '0');
+                
+                // Calculate total amount
+                const importProducts = document.querySelectorAll('#importProducts tr');
+                let totalAmount = 0;
+                
+                importProducts.forEach(row => {
+                    const amountText = row.cells[3].textContent.replace(' VNĐ', '').replace('.', '');
+                    totalAmount += parseInt(amountText);
+                });
+                
+                // Format total amount
+                const formattedTotalAmount = totalAmount.toLocaleString('vi-VN') + ' VNĐ';
+                
+                // Create new row in import table
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${importCode}</td>
+                    <td>${formattedDate}</td>
+                    <td>${supplier}</td>
+                    <td>${formattedTotalAmount}</td>
+                    <td>Hoàn thành</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                
+                importTable.appendChild(newRow);
+                
+                // Add event listeners to new buttons
+                const editBtn = newRow.querySelector('.btn-edit');
+                const deleteBtn = newRow.querySelector('.btn-delete');
+                
+                editBtn.addEventListener('click', function() {
+                    // Edit import logic here
+                    showNotification('Chức năng chỉnh sửa phiếu nhập đang được phát triển!', 'success');
+                });
+                
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('Bạn có chắc chắn muốn xóa phiếu nhập này?')) {
+                        newRow.remove();
+                        showNotification('Xóa phiếu nhập thành công!', 'success');
+                    }
+                });
+                
+                // Show success notification
+                showNotification('Lưu phiếu nhập thành công!', 'success');
+                importModal.classList.remove('show');
+            });
+            
+            addImportProductBtn.addEventListener('click', function() {
+                const importProducts = document.getElementById('importProducts');
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>
+                        <select class="form-control">
+                            <option>Thuốc giảm đau</option>
+                            <option>Vitamin tổng hợp</option>
+                            <option>Tắm cho trẻ em</option>
+                            <option>Tinh dầu bạc hà</option>
+                        </select>
+                    </td>
+                    <td><input type="number" class="form-control" value="1"></td>
+                    <td><input type="number" class="form-control" value="100000"></td>
+                    <td>100.000 VNĐ</td>
+                    <td><button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button></td>
+                `;
+                importProducts.appendChild(newRow);
+                
+                // Add event listener to delete button
+                newRow.querySelector('.btn-delete').addEventListener('click', function() {
+                    newRow.remove();
+                });
+                
+                // Add event listeners to calculate amount when quantity or price changes
+                const quantityInput = newRow.querySelector('input[type="number"]:nth-of-type(1)');
+                const priceInput = newRow.querySelector('input[type="number"]:nth-of-type(2)');
+                const amountCell = newRow.cells[3];
+                
+                function updateAmount() {
+                    const quantity = parseInt(quantityInput.value) || 0;
+                    const price = parseInt(priceInput.value) || 0;
+                    const amount = quantity * price;
+                    amountCell.textContent = amount.toLocaleString('vi-VN') + ' VNĐ';
+                }
+                
+                quantityInput.addEventListener('input', updateAmount);
+                priceInput.addEventListener('input', updateAmount);
+            });
+            
+            // Add export modal
+            const addExportBtn = document.getElementById('addExportBtn');
+            const exportModal = document.getElementById('exportModal');
+            const cancelExportBtn = document.getElementById('cancelExportBtn');
+            const saveExportBtn = document.getElementById('saveExportBtn');
+            const addExportProductBtn = document.getElementById('addExportProductBtn');
+            
+            addExportBtn.addEventListener('click', function() {
+                exportModal.classList.add('show');
+            });
+            
+            cancelExportBtn.addEventListener('click', function() {
+                exportModal.classList.remove('show');
+            });
+            
+            saveExportBtn.addEventListener('click', function() {
+                // Get form values
+                const exportDate = document.getElementById('exportDate').value;
+                const customer = document.getElementById('customer').value;
+                
+                // Validate required fields
+                if (!exportDate || !customer) {
+                    showNotification('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+                
+                // Format date
+                const date = new Date(exportDate);
+                const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+                
+                // Generate export code
+                const exportTable = document.querySelector('#inventory-export .data-table tbody');
+                const exportCount = exportTable.querySelectorAll('tr').length + 1;
+                const exportCode = 'PX' + exportCount.toString().padStart(3, '0');
+                
+                // Calculate total amount
+                const exportProducts = document.querySelectorAll('#exportProducts tr');
+                let totalAmount = 0;
+                
+                exportProducts.forEach(row => {
+                    const amountText = row.cells[3].textContent.replace(' VNĐ', '').replace('.', '');
+                    totalAmount += parseInt(amountText);
+                });
+                
+                // Format total amount
+                const formattedTotalAmount = totalAmount.toLocaleString('vi-VN') + ' VNĐ';
+                
+                // Create new row in export table
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${exportCode}</td>
+                    <td>${formattedDate}</td>
+                    <td>${customer}</td>
+                    <td>${formattedTotalAmount}</td>
+                    <td>Hoàn thành</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                
+                exportTable.appendChild(newRow);
+                
+                // Add event listeners to new buttons
+                const editBtn = newRow.querySelector('.btn-edit');
+                const deleteBtn = newRow.querySelector('.btn-delete');
+                
+                editBtn.addEventListener('click', function() {
+                    // Edit export logic here
+                    showNotification('Chức năng chỉnh sửa phiếu xuất đang được phát triển!', 'success');
+                });
+                
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('Bạn có chắc chắn muốn xóa phiếu xuất này?')) {
+                        newRow.remove();
+                        showNotification('Xóa phiếu xuất thành công!', 'success');
+                    }
+                });
+                
+                // Show success notification
+                showNotification('Lưu phiếu xuất thành công!', 'success');
+                exportModal.classList.remove('show');
+            });
+            
+            addExportProductBtn.addEventListener('click', function() {
+                const exportProducts = document.getElementById('exportProducts');
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>
+                        <select class="form-control">
+                            <option>Thuốc giảm đau</option>
+                            <option>Vitamin tổng hợp</option>
+                            <option>Tắm cho trẻ em</option>
+                            <option>Tinh dầu bạc hà</option>
+                        </select>
+                    </td>
+                    <td><input type="number" class="form-control" value="1"></td>
+                    <td><input type="number" class="form-control" value="150000"></td>
+                    <td>150.000 VNĐ</td>
+                    <td><button class="btn btn-sm btn-delete"><i class="fas fa-trash"></i></button></td>
+                `;
+                exportProducts.appendChild(newRow);
+                
+                // Add event listener to delete button
+                newRow.querySelector('.btn-delete').addEventListener('click', function() {
+                    newRow.remove();
+                });
+                
+                // Add event listeners to calculate amount when quantity or price changes
+                const quantityInput = newRow.querySelector('input[type="number"]:nth-of-type(1)');
+                const priceInput = newRow.querySelector('input[type="number"]:nth-of-type(2)');
+                const amountCell = newRow.cells[3];
+                
+                function updateAmount() {
+                    const quantity = parseInt(quantityInput.value) || 0;
+                    const price = parseInt(priceInput.value) || 0;
+                    const amount = quantity * price;
+                    amountCell.textContent = amount.toLocaleString('vi-VN') + ' VNĐ';
+                }
+                
+                quantityInput.addEventListener('input', updateAmount);
+                priceInput.addEventListener('input', updateAmount);
+            });
+            
+            // Export stock report
+            const exportStockBtn = document.getElementById('exportStockBtn');
+            exportStockBtn.addEventListener('click', function() {
+                showNotification('Xuất báo cáo tồn kho thành công!', 'success');
+            });
+            
+            // Generate inventory report
+            const generateInventoryReportBtn = document.getElementById('generateInventoryReportBtn');
+            generateInventoryReportBtn.addEventListener('click', function() {
+                showNotification('Tạo báo cáo kho hàng thành công!', 'success');
+                
+                // Initialize chart if not already initialized
+                if (!window.inventoryChart) {
+                    const ctx = document.getElementById('inventoryChart').getContext('2d');
+                    window.inventoryChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Thuốc giảm đau', 'Vitamin tổng hợp', 'Tắm cho trẻ em', 'Tinh dầu bạc hà'],
+                            datasets: [
+                                {
+                                    label: 'Tồn đầu kỳ',
+                                    data: [30, 25, 20, 15],
+                                    backgroundColor: 'rgba(52, 152, 219, 0.5)',
+                                    borderColor: 'rgba(52, 152, 219, 1)',
+                                    borderWidth: 1
+                                },
+                                {
+                                    label: 'Nhập trong kỳ',
+                                    data: [20, 15, 10, 10],
+                                    backgroundColor: 'rgba(46, 204, 113, 0.5)',
+                                    borderColor: 'rgba(46, 204, 113, 1)',
+                                    borderWidth: 1
+                                },
+                                {
+                                    label: 'Xuất trong kỳ',
+                                    data: [5, 8, 2, 5],
+                                    backgroundColor: 'rgba(243, 156, 18, 0.5)',
+                                    borderColor: 'rgba(243, 156, 18, 1)',
+                                    borderWidth: 1
+                                },
+                                {
+                                    label: 'Tồn cuối kỳ',
+                                    data: [45, 32, 28, 20],
+                                    backgroundColor: 'rgba(231, 76, 60, 0.5)',
+                                    borderColor: 'rgba(231, 76, 60, 1)',
+                                    borderWidth: 1
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // Generate finance report
+            const generateFinanceReportBtn = document.getElementById('generateFinanceReportBtn');
+            generateFinanceReportBtn.addEventListener('click', function() {
+                showNotification('Tạo báo cáo thu chi thành công!', 'success');
+                
+                // Initialize chart if not already initialized
+                if (!window.financeChart) {
+                    const ctx = document.getElementById('financeChart').getContext('2d');
+                    window.financeChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['01/10', '05/10', '10/10', '15/10', '20/10', '25/10', '31/10'],
+                            datasets: [
+                                {
+                                    label: 'Thu',
+                                    data: [0, 0, 850000, 1200000, 0, 0, 0],
+                                    backgroundColor: 'rgba(46, 204, 113, 0.2)',
+                                    borderColor: 'rgba(46, 204, 113, 1)',
+                                    borderWidth: 2,
+                                    fill: true
+                                },
+                                {
+                                    label: 'Chi',
+                                    data: [0, 0, 3500000, 5000000, 0, 0, 0],
+                                    backgroundColor: 'rgba(231, 76, 60, 0.2)',
+                                    borderColor: 'rgba(231, 76, 60, 1)',
+                                    borderWidth: 2,
+                                    fill: true
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // Generate patient report
+            const generatePatientReportBtn = document.getElementById('generatePatientReportBtn');
+            generatePatientReportBtn.addEventListener('click', function() {
+                showNotification('Tạo báo cáo bệnh nhân thành công!', 'success');
+                
+                // Initialize chart if not already initialized
+                if (!window.patientChart) {
+                    const ctx = document.getElementById('patientChart').getContext('2d');
+                    window.patientChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Nam', 'Nữ'],
+                            datasets: [{
+                                data: [45, 55],
+                                backgroundColor: [
+                                    'rgba(52, 152, 219, 0.7)',
+                                    'rgba(155, 89, 182, 0.7)'
+                                ],
+                                borderColor: [
+                                    'rgba(52, 152, 219, 1)',
+                                    'rgba(155, 89, 182, 1)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom'
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // Tab navigation for patient report
+            const tabItems = document.querySelectorAll('.tab-item');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all tab items and contents
+                    tabItems.forEach(i => i.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab item
+                    this.classList.add('active');
+                    
+                    // Show corresponding tab content
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Save settings
+            const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+            saveSettingsBtn.addEventListener('click', function() {
+                showNotification('Lưu cài đặt thành công!', 'success');
+            });
+            
+            // Logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                    window.location.href = 'trangchu.html';
+                }
+            });
+            
+            // Notification function
+            function showNotification(message, type) {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = 'notification ' + type + ' show';
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Add event listeners to delete buttons in modals
+            document.querySelectorAll('#importProducts .btn-delete, #exportProducts .btn-delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('tr').remove();
+                });
+            });
+            
+            // Add event listeners to calculate amount when quantity or price changes in existing rows
+            document.querySelectorAll('#importProducts tr').forEach(row => {
+                const quantityInput = row.querySelector('input[type="number"]:nth-of-type(1)');
+                const priceInput = row.querySelector('input[type="number"]:nth-of-type(2)');
+                const amountCell = row.cells[3];
+                
+                if (quantityInput && priceInput && amountCell) {
+                    function updateAmount() {
+                        const quantity = parseInt(quantityInput.value) || 0;
+                        const price = parseInt(priceInput.value) || 0;
+                        const amount = quantity * price;
+                        amountCell.textContent = amount.toLocaleString('vi-VN') + ' VNĐ';
+                    }
+                    
+                    quantityInput.addEventListener('input', updateAmount);
+                    priceInput.addEventListener('input', updateAmount);
+                }
+            });
+            
+            document.querySelectorAll('#exportProducts tr').forEach(row => {
+                const quantityInput = row.querySelector('input[type="number"]:nth-of-type(1)');
+                const priceInput = row.querySelector('input[type="number"]:nth-of-type(2)');
+                const amountCell = row.cells[3];
+                
+                if (quantityInput && priceInput && amountCell) {
+                    function updateAmount() {
+                        const quantity = parseInt(quantityInput.value) || 0;
+                        const price = parseInt(priceInput.value) || 0;
+                        const amount = quantity * price;
+                        amountCell.textContent = amount.toLocaleString('vi-VN') + ' ' + 'VNĐ';
+                    }
+                    
+                    quantityInput.addEventListener('input', updateAmount);
+                    priceInput.addEventListener('input', updateAmount);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
